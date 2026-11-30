@@ -1,12 +1,15 @@
 Package: pbstats
-Title: What the Package Does (One Line, Title Case)
+Title: Analyze Pickleball Game Logs from DUPR Match History
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    person("Adriel", "Ladia", , "adrieladia03@yahoo.com", role = c("aut", "cre"))
+Description: Provides tools to analyze a player's pickleball game history
+    exported from DUPR. Summarizes win rates by partner and event type,
+    compares results against opponent ratings, and tracks performance in
+    close games. Includes a sample dataset of 64 doubles games.
 License: MIT + file LICENSE
-Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1
 URL: https://github.com/adrielladia/pbstats
 BugReports: https://github.com/adrielladia/pbstats/issues
