@@ -2,4 +2,5 @@
 
 S3method(print,pb_log)
 export(pb_log)
+export(rating_gap)
 export(win_rate)
