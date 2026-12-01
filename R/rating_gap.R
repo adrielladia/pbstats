@@ -10,7 +10,7 @@
 #' log <- pb_log(pb_games, player = "Adriel")
 #' rating_gap(log)
 #' @export
-rating_gap <- functdevtools::load_all()ion(log, margin = 0.1) {
+rating_gap <- function(log, margin = 0.1) {
   # check the input
   if (!inherits(log, "pb_log")) stop("log must be a pb_log object")
   games <- log$games
