@@ -2,3 +2,4 @@
 
 S3method(print,pb_log)
 export(pb_log)
+export(win_rate)
