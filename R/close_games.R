@@ -1,36 +1,33 @@
-#' Results against higher or lower rated teams
+#' Results in close games
 #'
-#' Compares your team's average DUPR rating with the opponents' average
-#' rating for each game, then shows your win rate in each group.
+#' Splits games into close games (decided by a small margin) and
+#' all other games, then shows your win rate in each.
 #'
 #' @param log A pb_log object.
-#' @param margin How close the ratings must be to count as "even".
-#' @return A data frame with games, wins, and win percentage for each group.
+#' @param margin The most points a game can be decided by to count as close.
+#' @return A data frame with games, wins, and win percentage for close
+#'   and not close games.
 #' @examples
 #' log <- pb_log(pb_games, player = "Adriel")
-#' rating_gap(log)
+#' close_games(log)
+#' close_games(log, margin = 3)
 #' @export
-rating_gap <- function(log, margin = 0.1) {
+close_games <- function(log, margin = 2) {
   # check the input
   if (!inherits(log, "pb_log")) stop("log must be a pb_log object")
   games <- log$games
 
-  # average rating for each team
-  my_team <- (games$my_rating + games$partner_rating) / 2
-  opp_team <- (games$opp1_rating + games$opp2_rating) / 2
-  gap <- opp_team - my_team
+  # how many points each game was decided by
+  diff <- abs(games$my_score - games$opp_score)
+  type <- ifelse(diff <= margin, "close", "not close")
 
-  # label each game
-  matchup <- ifelse(gap > margin, "opponents higher",
-                    ifelse(gap < -margin, "opponents lower", "even"))
-
-  # count games and wins for each label
+  # count games and wins for each type
   won <- games$my_score > games$opp_score
-  played <- tapply(won, matchup, length)
-  wins <- tapply(won, matchup, sum)
+  played <- tapply(won, type, length)
+  wins <- tapply(won, type, sum)
 
   # put it in a table
-  result <- data.frame(matchup = names(played),
+  result <- data.frame(type = names(played),
                        games = as.vector(played),
                        wins = as.vector(wins))
   result$win_pct <- round(result$wins / result$games * 100, 1)

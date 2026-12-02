@@ -30,4 +30,5 @@ win_rate <- function(log, by = "partner") {
   result
 }
 
-
+list.files("R")
+gert::git_status()
