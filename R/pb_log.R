@@ -11,7 +11,8 @@
 #' @export
 pb_log <- function(games, player = "Me") {
   # check the needed columns are there
-  needed <- c("match_id", "date", "partner", "my_score", "opp_score")
+  needed <- c("match_id", "date", "partner", "my_score", "opp_score",
+              "my_rating", "partner_rating", "opp1_rating", "opp2_rating")
   missing <- needed[!needed %in% names(games)]
   if (length(missing) > 0) {
     stop("missing columns: ", paste(missing, collapse = ", "))
@@ -33,6 +34,9 @@ pb_log <- function(games, player = "Me") {
 #' @param x A pb_log object.
 #' @param ... Not used.
 #' @return x, invisibly.
+#' @examples
+#' log <- pb_log(pb_games, player = "Adriel")
+#' print(log)
 #' @export
 print.pb_log <- function(x, ...) {
   games <- x$games

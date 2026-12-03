@@ -17,3 +17,7 @@ x, invisibly.
 \description{
 Print a pickleball game log
 }
+\examples{
+log <- pb_log(pb_games, player = "Adriel")
+print(log)
+}
